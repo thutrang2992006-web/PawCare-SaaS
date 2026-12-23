@@ -2,10 +2,10 @@ name: PawCare checks
 on:
   push:
     branches: [main, refactor/single-store-three-roles, nft02-test]
-    pull_request:
+  pull_request:
     branches: [main]
 jobs:
-  test:
+test:
     runs-on: ubuntu-latest
     services:
       postgres:
