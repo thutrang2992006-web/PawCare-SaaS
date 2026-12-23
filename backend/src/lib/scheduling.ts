@@ -10,7 +10,7 @@ export function validateBookingTime(start:Date,durationMinutes:number,now=new Da
  if(start.getTime() < now.getTime()+30*60000)throw new HttpError(422,'Vui lòng đặt lịch trước ít nhất 30 phút');
  if(start.getTime() > now.getTime()+90*24*3600*1000)throw new HttpError(422,'Chỉ nhận lịch trong 90 ngày tới');
  const p=localDateParts(start), ending=localDateParts(new Date(start.getTime()+durationMinutes*60000));
-if(p.weekday==='Sat')throw new HttpError(422,'Cơ sở nghỉ Chủ nhật');
+if(p.weekday==='Sun')throw new HttpError(422,'Cơ sở nghỉ Chủ nhật');
  const minute=Number(p.hour)*60+Number(p.minute);const endMinute=Number(ending.hour)*60+Number(ending.minute);
  if(Number(p.minute)%30!==0 || minute<OPEN_HOUR*60||endMinute>CLOSE_HOUR*60||p.day!==ending.day)
   throw new HttpError(422,'Chọn khung giờ cách nhau 30 phút, từ 08:00 đến 18:00 (thứ Hai–Bảy)');
