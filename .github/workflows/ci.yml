@@ -1,8 +1,8 @@
 name: PawCare checks
 on:
   push:
-    branches: [main, refactor/single-store-three-roles]
-  pull_request:
+    branches: [main, refactor/single-store-three-roles, nft02-test]
+    pull_request:
     branches: [main]
 jobs:
   test:
